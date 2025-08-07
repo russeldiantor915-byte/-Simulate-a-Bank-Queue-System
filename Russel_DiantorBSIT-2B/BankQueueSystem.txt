@@ -1,0 +1,62 @@
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class BankQueueSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Queue<String> bankQueue = new LinkedList<>();
+
+        int choice;
+
+        do {
+            System.out.println("\n=== Bank Queue System ===");
+            System.out.println("1. Add customer to queue");
+            System.out.println("2. Serve next customer");
+            System.out.println("3. View queue");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();  // Consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter customer name: ");
+                    String name = scanner.nextLine();
+                    bankQueue.add(name);
+                    System.out.println("Customer added to queue: " + name);
+                    break;
+
+                case 2:
+                    if (bankQueue.isEmpty()) {
+                        System.out.println("No customers in the queue.");
+                    } else {
+                        String servedCustomer = bankQueue.poll();
+                        System.out.println("Serving customer: " + servedCustomer);
+                    }
+                    break;
+
+                case 3:
+                    if (bankQueue.isEmpty()) {
+                        System.out.println("The queue is empty.");
+                    } else {
+                        System.out.println("Customers in queue:");
+                        for (String customer : bankQueue) {
+                            System.out.println("- " + customer);
+                        }
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Exiting Bank Queue System.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 4);
+
+        scanner.close();
+    }
+}
